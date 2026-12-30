@@ -1,0 +1,37 @@
+const $=id=>document.getElementById(id);
+const fixed=(x,n=1)=>Number(x).toFixed(n);
+const percent=x=>fixed(x*100,0)+'%';
+const labels={baseline_fp32:'Baseline FP32',lora_fp32:'LoRA FP32 · batched',lora_fp32_sequential:'LoRA FP32 · sequential',lora_merged_fp32:'Merged LoRA FP32',lora_merged_dynamic_int8:'Merged LoRA INT8'};
+const statKeys=['baseline_fp32','lora_fp32','lora_merged_dynamic_int8'];
+let evidence=null,available=[],index=0;
+function node(tag,className,text){const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=text;return el;}
+function replaceChildren(el,children){el.replaceChildren(...children);}
+function metric(label,value,sub){const box=node('article','metric');box.append(node('div','label',label),node('strong','',value),node('small','',sub));return box;}
+function barRow(name,value,max,label,theme){const row=node('div','bar-row');const track=node('div','track');const fill=node('div','fill '+theme);fill.style.width=Math.min(100,100*value/max)+'%';track.append(fill);row.append(node('span','',name),track,node('span','',label));return row;}
+function plot(){
+  const r=evidence.comparison,t=evidence.training,v=r.variants,c=r.comparison;
+  replaceChildren($('metrics'),[
+    metric('Accuracy gain','+'+fixed(c.accuracy_change_pp,0)+' pp',percent(v.baseline_fp32.accuracy)+' baseline → '+percent(v.lora_fp32.accuracy)+' LoRA'),
+    metric('Trainable weights',fixed(t.trainable_percent,2)+'%',Number(t.trainable_parameters).toLocaleString()+' adapter parameters'),
+    metric('State size reduction',fixed(c.int8_vs_merged_fp32_state_size_reduction_percent,1)+'%', 'Merged FP32 → INT8'),
+    metric('INT8 median speedup',fixed(c.int8_vs_merged_fp32_p50_speedup,2)+'×','Compared to merged FP32')
+  ]);
+  replaceChildren($('bars'),statKeys.map((k,i)=>barRow(['Baseline','LoRA','INT8'][i],v[k].accuracy,1,percent(v[k].accuracy),i===0?'base':i===2?'quant':'')));
+  const latencyKeys=['baseline_fp32','lora_merged_fp32','lora_merged_dynamic_int8'];
+  const max=Math.max(...latencyKeys.map(k=>v[k].p50_ms));
+  replaceChildren($('latency-bars'),latencyKeys.map((k,i)=>barRow(['Baseline','Merged LoRA','INT8'][i],v[k].p50_ms,max,fixed(v[k].p50_ms,0)+' ms',i===0?'base':i===2?'quant':'')));
+  replaceChildren($('benchmark-rows'),Object.entries(labels).map(([k,name])=>{const x=v[k];const tr=node('tr');for(const val of [name,percent(x.accuracy),fixed(x.macro_f1,3),fixed(x.p50_ms,0)+' ms',fixed(x.p95_ms,0)+' ms',fixed(x.serialized_state_bytes/1048576,1)+' MiB'])tr.append(node('td','',val));return tr}));
+  replaceChildren($('training-rows'),t.history.map(e=>{const d=node('div','epoch');d.append(node('h3','','Epoch '+e.epoch+(t.best_epoch===e.epoch?' · best validation':'')));const vals=node('div','values');for(const [name,val] of [['Train loss',e.train_loss],['Validation loss',e.validation_loss]]){const x=node('div','',name);x.append(node('b','',fixed(val,3)));vals.append(x)}d.append(vals);return d}));
+}
+function recordedCard(name,pred,truth){const card=node('div','prediction');const h=node('div','prediction-head',name);h.append(node('span','',pred===truth?'Correct':'Incorrect'));card.append(h,node('strong','category '+(pred===truth?'':'wrong'),pred));return card;}
+function showTicket(){if(!available.length)return;const t=available[index];$('ticket-select').value=t.id;$('ticket-id').textContent=t.id;$('ticket-text').textContent=t.text;$('ticket-truth').textContent='Ground truth: '+t.label;replaceChildren($('recorded-results'),statKeys.map((k,i)=>{const p=evidence.comparison.variants[k].predictions.find(x=>x.id===t.id);return recordedCard(['Baseline FP32','LoRA FP32','Merged dynamic INT8'][i],p?.prediction??'Unavailable',t.label)}));}
+function filterTickets(){const selected=$('category-filter').value;available=evidence.tickets.filter(t=>selected==='all'||t.label===selected);index=0;replaceChildren($('ticket-select'),available.map((t,i)=>{const el=node('option','',t.id+' · '+t.text.slice(0,55)+(t.text.length>55?'…':''));el.value=t.id;return el}));showTicket();}
+function setText(s){$('live-ticket').value=s;$('counter').textContent=s.length+' / 600';}
+function liveCard(name,data){const card=node('div','prediction');const h=node('div','prediction-head',name);h.append(node('span','',data.latency_ms+' ms'));card.append(h,node('strong','category',data.category));const scores=node('div','scores');for(const [key,value] of Object.entries(data.scores)){const s=node('div','score',key);s.append(node('b','',fixed(value,2)));scores.append(s)}card.append(scores);return card;}
+async function run(){const button=$('run');const text=$('live-ticket').value.trim();if(text.length<5){$('live-status').textContent='Enter a ticket with at least five characters.';return}button.disabled=true;button.textContent='Comparing models…';$('live-status').textContent='Running baseline and LoRA on the deployment model. Please wait…';$('live-output').replaceChildren(node('p','note','Computing candidate scores…'));try{const res=await fetch('/api/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})});if(!res.ok){let message='The inference runtime did not respond.';try{const error=await res.json();if(typeof error.detail==='string')message=error.detail}catch{}throw new Error(message)}const data=await res.json();replaceChildren($('live-output'),[liveCard('Baseline · ONNX INT8',data.models.baseline),liveCard('Trained LoRA · ONNX INT8',data.models.lora)]);$('live-status').textContent='Compared using real model inference. Scores are mean log-probability (higher is better).';$('runtime-badge').className='pill';$('runtime-badge').textContent='Model online'}catch(e){$('live-output').replaceChildren(node('p','error',e.message));$('live-status').textContent='Use the held-out explorer for recorded evidence while runtime is unavailable.'}finally{button.disabled=false;button.textContent='Compare models →'}}
+async function init(){
+ let res;try{res=await fetch('/api/benchmark');if(!res.ok)throw Error();evidence=await res.json()}catch{try{res=await fetch('benchmark.json');if(!res.ok)throw Error();evidence=await res.json()}catch{$('metrics').textContent='Benchmark unavailable';return}}
+ plot();for(const l of Object.keys(evidence.definitions)){const opt=node('option','',l);opt.value=l;$('category-filter').append(opt)}filterTickets();setText($('live-ticket').value);
+ try{const health=await (await fetch('/healthz')).json();if(!health.model_files_present)throw Error();$('runtime-badge').className='pill';$('runtime-badge').textContent='Runtime available'}catch{$('runtime-badge').className='pill pending';$('runtime-badge').textContent='Model not loaded';$('live-status').textContent='Recorded benchmark is available; live inference requires the deployed model.'}
+}
+$('category-filter').addEventListener('change',filterTickets);$('ticket-select').addEventListener('change',e=>{index=available.findIndex(t=>t.id===e.target.value);showTicket()});$('next-ticket').addEventListener('click',()=>{if(available.length){index=(index+1)%available.length;showTicket()}});$('replace-ticket').addEventListener('click',()=>{if(available.length)setText(available[index].text)});$('live-ticket').addEventListener('input',e=>$('counter').textContent=e.target.value.length+' / 600');document.querySelectorAll('[data-example]').forEach(b=>b.addEventListener('click',()=>setText(b.dataset.example)));$('run').addEventListener('click',run);init();

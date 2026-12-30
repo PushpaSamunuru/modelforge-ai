@@ -1,0 +1,33 @@
+{
+  "source": "synthetic hand-authored scenario templates; no real tickets",
+  "seed": 42,
+  "sha256": "ca789452e1896ed59b2b9f8bf5a7b43d4d3fdda80123d19e5100aa7701cce2b2",
+  "counts": {
+    "train": {
+      "ACCESS": 80,
+      "BILLING": 80,
+      "SECURITY": 80,
+      "SOFTWARE": 80,
+      "HARDWARE": 80
+    },
+    "validation": {
+      "SOFTWARE": 12,
+      "HARDWARE": 12,
+      "BILLING": 12,
+      "ACCESS": 12,
+      "SECURITY": 12
+    },
+    "test": {
+      "SOFTWARE": 20,
+      "SECURITY": 20,
+      "ACCESS": 20,
+      "HARDWARE": 20,
+      "BILLING": 20
+    }
+  },
+  "groups": {
+    "train": 50,
+    "validation": 15,
+    "test": 20
+  }
+}

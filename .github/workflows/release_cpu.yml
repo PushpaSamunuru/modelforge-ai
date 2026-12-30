@@ -1,0 +1,66 @@
+name: Package verified CPU release
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/release_cpu.yml"
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: modelforge-cpu-release
+  cancel-in-progress: false
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      HF_HUB_DISABLE_XET: "1"
+      HF_HUB_DOWNLOAD_TIMEOUT: "90"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v4
+        with:
+          name: modelforge-full-cpu-benchmark
+          run-id: 52702653913
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: .
+      - name: Check verified benchmark provenance
+        run: |
+          cmp docs/full_training_report.json artifacts/lora/training_report.json
+          cmp docs/full_comparison.json artifacts/lora_comparison.json
+      - name: Install CPU export environment
+        run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.5.1
+          python -m pip install -e ".[dev]" onnx==1.17.0 onnxruntime==1.20.1
+          python -m pytest -q
+      - name: Export and quantize deployment-specific ONNX model
+        run: python scripts/export_scorer.py --adapter artifacts/lora
+      - name: Smoke test deployed runtime
+        run: |
+          python -m pip install -r demo/requirements.txt
+          python -c 'from demo.service import Engine,MODEL_DIR; import json; print(json.dumps(Engine(MODEL_DIR).compare("The user cannot sign in to the account.")))'
+      - name: Prepare release assets
+        run: |
+          cp docs/UPSTREAM-APACHE-2.0.txt artifacts/deployment/UPSTREAM-APACHE-2.0.txt
+          tar -czf modelforge-deployment.tar.gz -C artifacts/deployment scorer_int8.onnx deployment_manifest.json tokenizer UPSTREAM-APACHE-2.0.txt
+          sha256sum modelforge-deployment.tar.gz > deployment-sha256.txt
+          zip -q modelforge-adapter.zip artifacts/lora/adapter_model.safetensors artifacts/lora/adapter_config.json artifacts/lora/training_report.json artifacts/lora_comparison.json data/generated/manifest.json docs/UPSTREAM-APACHE-2.0.txt docs/release_notes_v0.2.md
+      - name: Publish verified CPU release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view v0.2.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "v0.2.0 already exists; not replacing published assets."
+          else
+            gh release create v0.2.0 modelforge-deployment.tar.gz deployment-sha256.txt modelforge-adapter.zip \
+              --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title "ModelForge AI v0.2.0 — verified CPU benchmark" --notes-file docs/release_notes_v0.2.md
+          fi

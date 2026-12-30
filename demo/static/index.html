@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ModelForge AI — verified LoRA fine-tuning, quantization and interactive inference.">
+<title>ModelForge AI · Fine-tuning Lab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#overview"><span class="mark">MF</span><span>ModelForge <strong>AI</strong><small>Deep Learning Lab</small></span></a>
+  <nav aria-label="Main navigation"><a href="#overview">Overview</a><a href="#inference">Live inference</a><a href="#explorer">Test explorer</a><a href="#training">Training</a></nav>
+  <a class="outline github" href="https://github.com/PushpaSamunuru/modelforge-ai" target="_blank" rel="noopener">GitHub ↗</a>
+</header>
+<main>
+<section id="overview" class="intro">
+  <div><div class="kicker"><span class="dot"></span> Verified CPU experiment</div><h1>Fine-tune. Measure. Optimize.</h1><p>Explore a real SmolLM2-135M classification experiment, from a frozen pretrained model to a task-specific LoRA adapter and quantized inference.</p></div>
+  <a class="primary" href="#inference">Try live inference <span>→</span></a>
+</section>
+<div class="metrics" id="metrics" aria-live="polite"><p>Loading verified benchmark…</p></div>
+<section class="panel benchmark">
+  <div class="section-head"><div><h2>Held-out model comparison</h2><p>All 100 test tickets · same scenario-disjoint split · GitHub-hosted CPU</p></div><a class="mutedlink" href="https://github.com/PushpaSamunuru/modelforge-ai/actions/runs/52702653913" target="_blank" rel="noopener">View verified run ↗</a></div>
+  <div class="split">
+    <div class="chart"><h3>Accuracy</h3><div id="bars"></div><p class="note">Five classes. Uniform random expected accuracy: 20%.</p></div>
+    <div class="chart"><h3>Median inference latency</h3><div id="latency-bars"></div><p class="note">Single ticket; model loading and warmup excluded.</p></div>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>Variant</th><th>Accuracy</th><th>Macro F1</th><th>p50</th><th>p95</th><th>State size</th></tr></thead><tbody id="benchmark-rows"></tbody></table></div>
+  <p class="limit"><strong>Trade-off:</strong> INT8 reduces weight serialization size and improves median latency, but accuracy falls relative to the merged FP32 adapter. Synthetic performance is not production accuracy.</p>
+</section>
+<section id="inference" class="panel">
+  <div class="section-head"><div><h2>Live inference lab</h2><p>Compare the base model and trained adapter with the same ticket.</p></div><span id="runtime-badge" class="pill pending">Checking runtime</span></div>
+  <div class="workspace">
+    <div class="input-panel">
+      <label for="live-ticket">IT support ticket</label>
+      <textarea id="live-ticket" maxlength="600" placeholder="Describe a fictional IT support request…">My account is active but I cannot open the shared workspace.</textarea>
+      <div class="space-between"><small id="counter">64 / 600</small><button class="text-button" id="replace-ticket">Load a test ticket</button></div>
+      <div class="examples" aria-label="Example tickets"><button data-example="I cannot sign in because the verification code is expired.">Access</button><button data-example="Our subscription renewal was charged twice.">Billing</button><button data-example="A suspicious email is asking employees to reset passwords.">Security</button><button data-example="The keyboard no longer responds after a spill.">Hardware</button><button data-example="The application crashes when exporting a report.">Software</button></div>
+      <button id="run" class="primary run">Compare models <span>→</span></button>
+      <p id="live-status" class="note" role="status">The model loads on first use, which can take longer.</p>
+    </div>
+    <div id="live-output" class="output" aria-live="polite"><div class="placeholder"><div class="placeholder-icon">↗</div><h3>Compare a ticket</h3><p>Two real predictions, category scores and measured latency will appear here.</p></div></div>
+  </div>
+  <p class="note">Deployed runtime: ONNX dynamic INT8, with a switchable LoRA adapter. Its latency and predictions may differ from the PyTorch FP32/INT8 benchmark above. Scores are mean conditional log-probabilities, not calibrated confidence. Do not enter sensitive or employer data.</p>
+</section>
+<section id="explorer" class="panel">
+  <div class="section-head"><div><h2>Held-out test explorer</h2><p>Inspect actual recorded PyTorch predictions for the 100 synthetic test tickets.</p></div><span class="pill">Recorded evaluation</span></div>
+  <div class="filters"><label>Ground truth <select id="category-filter"><option value="all">All categories</option></select></label><label>Test ticket <select id="ticket-select"></select></label><button class="outline" id="next-ticket">Next ticket →</button></div>
+  <div class="ticket-reader"><span id="ticket-id" class="mono"></span><p id="ticket-text">Loading…</p><span id="ticket-truth" class="pill"></span></div>
+  <div id="recorded-results" class="recorded"></div>
+</section>
+<section id="training" class="panel">
+  <div class="section-head"><div><h2>Training history</h2><p>Three epochs · 400 train / 60 validation samples · rank 8 LoRA</p></div><a class="outline" href="https://colab.research.google.com/github/PushpaSamunuru/modelforge-ai/blob/main/notebooks/qlora_gpu.ipynb" target="_blank" rel="noopener">Open QLoRA notebook ↗</a></div>
+  <div id="training-rows" class="training"></div>
+  <div class="pipeline"><div><strong>01</strong><span>Prepare data</span></div><span>→</span><div><strong>02</strong><span>Freeze base</span></div><span>→</span><div><strong>03</strong><span>Train LoRA</span></div><span>→</span><div><strong>04</strong><span>Validate / test</span></div><span>→</span><div><strong>05</strong><span>Quantize</span></div></div>
+  <p class="note">QLoRA is implemented in the codebase. Successful CUDA training and its benchmark are a separate milestone and have not been measured here.</p>
+</section>
+<footer><span>ModelForge AI · Experimental AI engineering project</span><a href="https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct">Upstream model ↗</a><a href="https://github.com/PushpaSamunuru/modelforge-ai">Source and reproducibility ↗</a></footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

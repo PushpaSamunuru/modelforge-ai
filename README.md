@@ -5,9 +5,9 @@ model to IT-support ticket classification. Train LoRA adapters with PyTorch,
 optionally train QLoRA on CUDA, and measure quality, latency, and model-state size
 against controlled baselines.
 
-**Current milestone:** working local pipeline and a small real-model CPU run.
-The quick run is an engineering smoke experiment, not a production accuracy claim.
-The full 400-example training run and CUDA QLoRA experiment are follow-up experiments.
+**Current milestone:** completed, independently verified full CPU LoRA experiment.
+The CUDA QLoRA path is implemented; GPU execution remains a follow-up experiment.
+Performance on synthetic tickets is experimental and not production-ready.
 
 ## What it does
 
@@ -129,6 +129,37 @@ The dataset is synthetic and scenario variations are correlated. Test data is
 held out at the scenario level, but the evaluation does **not** establish
 performance on real support tickets, adversarial inputs, or other domains.
 
+## Verified full CPU experiment
+
+The [full GitHub Actions run](https://github.com/PushpaSamunuru/modelforge-ai/actions/runs/52702653913)
+completed on 400 training, 60 validation and 100 held-out synthetic tickets.
+
+| Measure | Baseline FP32 | LoRA FP32 |
+|---|---:|---:|
+| Accuracy | 16% | 34% |
+| Macro F1 | 0.057 | 0.287 |
+
+LoRA trained 921,600 parameters (0.6805%) in three epochs. The merged dynamic INT8
+variant reduced serialized state size by 53.9% and improved median latency by
+1.83x, but its accuracy fell to 24% versus the merged FP32 adapter's 34%.
+See [full results](docs/full_run.md) and the raw evidence.
+
+## Live inference demo
+
+The deployment-specific ONNX scorer holds one base model and gated LoRA layers.
+It supports real baseline and adapted candidate scoring using a single model
+session. Its dynamic INT8 runtime is separate from the PyTorch benchmark.
+To run locally after downloading the v0.2.0 deployment assets:
+
+```bash
+python -m pip install -r demo/requirements.txt
+python demo/fetch_model.py
+python -m uvicorn demo.service:app --host 127.0.0.1 --port 8000
+```
+
+For the CUDA experiment, open the [QLoRA Colab notebook](https://colab.research.google.com/github/PushpaSamunuru/modelforge-ai/blob/main/notebooks/qlora_gpu.ipynb).
+A supported GPU must be assigned before running it.
+
 ## Verified quick-run results
 
 See [quick-run benchmark](docs/quick_run.md) for the actual baseline, adapter,
@@ -152,7 +183,7 @@ Hugging Face. The original project archive includes the experimental quick adapt
 
 ## Automated experiments
 
-- **Offline model pipeline** runs the 16 deterministic engineering tests on pushes
+- **Offline model pipeline** runs the 19 engineering and evidence-integrity tests on pushes
   and pull requests, including a tiny local model integration test.
 - **Full CPU LoRA benchmark** runs the full 400/60/100 experiment with a standard
   GitHub-hosted CPU runner. It starts on introduction or modification of the
@@ -186,7 +217,6 @@ only, not a meaningful accuracy benchmark.
 ## Scope and limitations
 
 This is a portfolio research project, not a production classifier. It uses
-synthetic examples, not employer or patient data. Full-data runs, CUDA QLoRA
-verification, independent real-world evaluation and public deployment remain separate
-milestones. Do not claim measured QLoRA memory improvements until a matched GPU
+synthetic examples, not employer or patient data. The full CPU experiment is complete; CUDA QLoRA verification and independent
+real-world evaluation remain separate milestones. Do not claim measured QLoRA memory improvements until a matched GPU
 experiment has been completed.

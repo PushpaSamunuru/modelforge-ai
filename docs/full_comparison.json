@@ -1,0 +1,3049 @@
+{
+  "created_at": "2026-12-30T07:38:36.851893+00:00",
+  "task": "synthetic IT ticket classification",
+  "base_model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "dataset_sha256": "ca789452e1896ed59b2b9f8bf5a7b43d4d3fdda80123d19e5100aa7701cce2b2",
+  "test_samples": 100,
+  "full_test_samples": 100,
+  "evaluation_ids": [
+    "software-test-00-02",
+    "security-test-03-04",
+    "access-test-01-02",
+    "hardware-test-01-00",
+    "billing-test-03-02",
+    "software-test-03-01",
+    "billing-test-03-00",
+    "billing-test-03-01",
+    "access-test-02-03",
+    "access-test-03-02",
+    "software-test-03-03",
+    "access-test-01-03",
+    "hardware-test-03-01",
+    "billing-test-03-03",
+    "software-test-03-04",
+    "security-test-02-03",
+    "access-test-02-01",
+    "billing-test-00-03",
+    "software-test-00-00",
+    "access-test-02-00",
+    "hardware-test-02-02",
+    "access-test-00-00",
+    "software-test-02-04",
+    "billing-test-01-03",
+    "billing-test-02-03",
+    "security-test-02-01",
+    "access-test-00-03",
+    "billing-test-02-02",
+    "billing-test-00-02",
+    "software-test-02-03",
+    "security-test-01-00",
+    "access-test-01-01",
+    "billing-test-01-02",
+    "security-test-01-02",
+    "access-test-02-04",
+    "access-test-03-03",
+    "access-test-03-00",
+    "hardware-test-01-01",
+    "access-test-00-02",
+    "security-test-02-04",
+    "billing-test-02-01",
+    "hardware-test-03-02",
+    "billing-test-00-00",
+    "software-test-03-02",
+    "billing-test-02-04",
+    "security-test-00-03",
+    "hardware-test-03-04",
+    "hardware-test-03-03",
+    "software-test-01-03",
+    "billing-test-01-00",
+    "software-test-02-01",
+    "billing-test-03-04",
+    "billing-test-00-01",
+    "software-test-01-04",
+    "security-test-02-00",
+    "software-test-00-03",
+    "hardware-test-02-01",
+    "software-test-02-02",
+    "software-test-01-00",
+    "security-test-03-00",
+    "billing-test-01-01",
+    "access-test-01-04",
+    "security-test-01-01",
+    "access-test-00-01",
+    "software-test-01-01",
+    "hardware-test-01-02",
+    "security-test-03-01",
+    "access-test-02-02",
+    "software-test-02-00",
+    "hardware-test-00-04",
+    "access-test-03-01",
+    "access-test-00-04",
+    "hardware-test-00-03",
+    "software-test-03-00",
+    "software-test-00-01",
+    "software-test-01-02",
+    "hardware-test-00-00",
+    "security-test-00-00",
+    "access-test-01-00",
+    "security-test-02-02",
+    "billing-test-01-04",
+    "security-test-01-04",
+    "hardware-test-02-03",
+    "billing-test-02-00",
+    "billing-test-00-04",
+    "security-test-00-01",
+    "security-test-03-03",
+    "security-test-01-03",
+    "hardware-test-01-04",
+    "hardware-test-02-00",
+    "security-test-00-02",
+    "security-test-00-04",
+    "hardware-test-00-01",
+    "hardware-test-01-03",
+    "security-test-03-02",
+    "access-test-03-04",
+    "hardware-test-00-02",
+    "software-test-00-04",
+    "hardware-test-02-04",
+    "hardware-test-03-00"
+  ],
+  "training_mode": "lora",
+  "device": "cpu",
+  "threads": 4,
+  "torch_version": "2.5.1+cpu",
+  "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
+  "gpu": null,
+  "methodology": {
+    "classification": "candidate labels ranked by mean conditional token log-probability; not unconstrained generation",
+    "latency": "warmup excluded; single-ticket end-to-end prediction including tokenization; no model load; synchronized CUDA",
+    "size": "serialized model state_dict; not resident memory or actual deployment artifact",
+    "int8": "CPU dynamic weight quantization of Linear layers after merging LoRA; embeddings and other layers remain floating point",
+    "limitation": "synthetic held-out scenarios; not evidence of real-world performance"
+  },
+  "variants": {
+    "baseline_fp32": {
+      "accuracy": 0.16,
+      "macro_f1": 0.05714285714285714,
+      "per_label": {
+        "ACCESS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 20
+        },
+        "BILLING": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 20
+        },
+        "SECURITY": {
+          "precision": 0.17391304347826086,
+          "recall": 0.8,
+          "f1": 0.2857142857142857,
+          "support": 20
+        },
+        "HARDWARE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 20
+        },
+        "SOFTWARE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 20
+        }
+      },
+      "confusion": {
+        "ACCESS": {
+          "ACCESS": 0,
+          "BILLING": 2,
+          "SECURITY": 18,
+          "HARDWARE": 0,
+          "SOFTWARE": 0
+        },
+        "BILLING": {
+          "ACCESS": 0,
+          "BILLING": 0,
+          "SECURITY": 20,
+          "HARDWARE": 0,
+          "SOFTWARE": 0
+        },
+        "SECURITY": {
+          "ACCESS": 0,
+          "BILLING": 4,
+          "SECURITY": 16,
+          "HARDWARE": 0,
+          "SOFTWARE": 0
+        },
+        "HARDWARE": {
+          "ACCESS": 0,
+          "BILLING": 0,
+          "SECURITY": 20,
+          "HARDWARE": 0,
+          "SOFTWARE": 0
+        },
+        "SOFTWARE": {
+          "ACCESS": 0,
+          "BILLING": 2,
+          "SECURITY": 18,
+          "HARDWARE": 0,
+          "SOFTWARE": 0
+        }
+      },
+      "sample_count": 100,
+      "p50_ms": 736.6899030000127,
+      "p95_ms": 768.8394620000736,
+      "tickets_per_second": 1.3597462602697161,
+      "observations": 100,
+      "candidate_batch_size": 5,
+      "serialized_state_bytes": 538166610,
+      "peak_cuda_allocated_bytes": null,
+      "predictions": [
+        {
+          "id": "software-test-00-02",
+          "actual": "SOFTWARE",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "security-test-03-04",
+          "actual": "SECURITY",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "access-test-01-02",
+          "actual": "ACCESS",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "hardware-test-01-00",
+          "actual": "HARDWARE",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "billing-test-03-02",
+          "actual": "BILLING",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "software-test-03-01",
+          "actual": "SOFTWARE",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "billing-test-03-00",
+          "actual": "BILLING",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "billing-test-03-01",
+          "actual": "BILLING",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "access-test-02-03",
+          "actual": "ACCESS",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "access-test-03-02",
+          "actual": "ACCESS",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "software-test-03-03",
+          "actual": "SOFTWARE",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "access-test-01-03",
+          "actual": "ACCESS",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "hardware-test-03-01",
+          "actual": "HARDWARE",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "billing-test-03-03",
+          "actual": "BILLING",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "software-test-03-04",
+          "actual": "SOFTWARE",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "security-test-02-03",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "access-test-02-01",
+          "actual": "ACCESS",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "billing-test-00-03",
+          "actual": "BILLING",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "software-test-00-00",
+          "actual": "SOFTWARE",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "access-test-02-00",
+          "actual": "ACCESS",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "hardware-test-02-02",
+          "actual": "HARDWARE",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "access-test-00-00",
+          "actual": "ACCESS",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "software-test-02-04",
+          "actual": "SOFTWARE",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "billing-test-01-03",
+          "actual": "BILLING",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "billing-test-02-03",
+          "actual": "BILLING",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "security-test-02-01",
+          "actual": "SECURITY",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "access-test-00-03",
+          "actual": "ACCESS",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "billing-test-02-02",
+          "actual": "BILLING",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "billing-test-00-02",
+          "actual": "BILLING",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "software-test-02-03",
+          "actual": "SOFTWARE",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "security-test-01-00",
+          "actual": "SECURITY",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "access-test-01-01",
+          "actual": "ACCESS",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "billing-test-01-02",
+          "actual": "BILLING",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "security-test-01-02",
+          "actual": "SECURITY",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "access-test-02-04",
+          "actual": "ACCESS",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "access-test-03-03",
+          "actual": "ACCESS",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "access-test-03-00",
+          "actual": "ACCESS",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "hardware-test-01-01",
+          "actual": "HARDWARE",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "access-test-00-02",
+          "actual": "ACCESS",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "security-test-02-04",
+          "actual": "SECURITY",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "billing-test-02-01",
+          "actual": "BILLING",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "hardware-test-03-02",
+          "actual": "HARDWARE",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "billing-test-00-00",
+          "actual": "BILLING",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "software-test-03-02",
+          "actual": "SOFTWARE",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "billing-test-02-04",
+          "actual": "BILLING",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "security-test-00-03",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "hardware-test-03-04",
+          "actual": "HARDWARE",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "hardware-test-03-03",
+          "actual": "HARDWARE",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "software-test-01-03",
+          "actual": "SOFTWARE",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "billing-test-01-00",
+          "actual": "BILLING",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "software-test-02-01",
+          "actual": "SOFTWARE",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "billing-test-03-04",
+          "actual": "BILLING",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "billing-test-00-01",
+          "actual": "BILLING",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "software-test-01-04",
+          "actual": "SOFTWARE",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "security-test-02-00",
+          "actual": "SECURITY",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "software-test-00-03",
+          "actual": "SOFTWARE",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "hardware-test-02-01",
+          "actual": "HARDWARE",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "software-test-02-02",
+          "actual": "SOFTWARE",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "software-test-01-00",
+          "actual": "SOFTWARE",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "security-test-03-00",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "billing-test-01-01",
+          "actual": "BILLING",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "access-test-01-04",
+          "actual": "ACCESS",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "security-test-01-01",
+          "actual": "SECURITY",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "access-test-00-01",
+          "actual": "ACCESS",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "software-test-01-01",
+          "actual": "SOFTWARE",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "hardware-test-01-02",
+          "actual": "HARDWARE",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "security-test-03-01",
+          "actual": "SECURITY",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "access-test-02-02",
+          "actual": "ACCESS",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "software-test-02-00",
+          "actual": "SOFTWARE",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "hardware-test-00-04",
+          "actual": "HARDWARE",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "access-test-03-01",
+          "actual": "ACCESS",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "access-test-00-04",
+          "actual": "ACCESS",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "hardware-test-00-03",
+          "actual": "HARDWARE",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "software-test-03-00",
+          "actual": "SOFTWARE",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "software-test-00-01",
+          "actual": "SOFTWARE",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "software-test-01-02",
+          "actual": "SOFTWARE",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "hardware-test-00-00",
+          "actual": "HARDWARE",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "security-test-00-00",
+          "actual": "SECURITY",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "access-test-01-00",
+          "actual": "ACCESS",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "security-test-02-02",
+          "actual": "SECURITY",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "billing-test-01-04",
+          "actual": "BILLING",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "security-test-01-04",
+          "actual": "SECURITY",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "hardware-test-02-03",
+          "actual": "HARDWARE",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "billing-test-02-00",
+          "actual": "BILLING",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "billing-test-00-04",
+          "actual": "BILLING",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "security-test-00-01",
+          "actual": "SECURITY",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "security-test-03-03",
+          "actual": "SECURITY",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "security-test-01-03",
+          "actual": "SECURITY",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "hardware-test-01-04",
+          "actual": "HARDWARE",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "hardware-test-02-00",
+          "actual": "HARDWARE",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "security-test-00-02",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "security-test-00-04",
+          "actual": "SECURITY",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "hardware-test-00-01",
+          "actual": "HARDWARE",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "hardware-test-01-03",
+          "actual": "HARDWARE",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "security-test-03-02",
+          "actual": "SECURITY",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "access-test-03-04",
+          "actual": "ACCESS",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "hardware-test-00-02",
+          "actual": "HARDWARE",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "software-test-00-04",
+          "actual": "SOFTWARE",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "hardware-test-02-04",
+          "actual": "HARDWARE",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "hardware-test-03-00",
+          "actual": "HARDWARE",
+          "prediction": "SECURITY"
+        }
+      ]
+    },
+    "lora_fp32": {
+      "accuracy": 0.34,
+      "macro_f1": 0.28726858505530534,
+      "per_label": {
+        "ACCESS": {
+          "precision": 0.3137254901960784,
+          "recall": 0.8,
+          "f1": 0.45070422535211263,
+          "support": 20
+        },
+        "BILLING": {
+          "precision": 0.20689655172413793,
+          "recall": 0.3,
+          "f1": 0.24489795918367346,
+          "support": 20
+        },
+        "SECURITY": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 20
+        },
+        "HARDWARE": {
+          "precision": 0.14285714285714285,
+          "recall": 0.05,
+          "f1": 0.07407407407407408,
+          "support": 20
+        },
+        "SOFTWARE": {
+          "precision": 0.8461538461538461,
+          "recall": 0.55,
+          "f1": 0.6666666666666667,
+          "support": 20
+        }
+      },
+      "confusion": {
+        "ACCESS": {
+          "ACCESS": 16,
+          "BILLING": 4,
+          "SECURITY": 0,
+          "HARDWARE": 0,
+          "SOFTWARE": 0
+        },
+        "BILLING": {
+          "ACCESS": 11,
+          "BILLING": 6,
+          "SECURITY": 0,
+          "HARDWARE": 3,
+          "SOFTWARE": 0
+        },
+        "SECURITY": {
+          "ACCESS": 8,
+          "BILLING": 11,
+          "SECURITY": 0,
+          "HARDWARE": 0,
+          "SOFTWARE": 1
+        },
+        "HARDWARE": {
+          "ACCESS": 13,
+          "BILLING": 5,
+          "SECURITY": 0,
+          "HARDWARE": 1,
+          "SOFTWARE": 1
+        },
+        "SOFTWARE": {
+          "ACCESS": 3,
+          "BILLING": 3,
+          "SECURITY": 0,
+          "HARDWARE": 3,
+          "SOFTWARE": 11
+        }
+      },
+      "sample_count": 100,
+      "p50_ms": 760.0239214999647,
+      "p95_ms": 777.2012090000544,
+      "tickets_per_second": 1.3206049559887332,
+      "observations": 100,
+      "candidate_batch_size": 5,
+      "serialized_state_bytes": 542054130,
+      "peak_cuda_allocated_bytes": null,
+      "predictions": [
+        {
+          "id": "software-test-00-02",
+          "actual": "SOFTWARE",
+          "prediction": "SOFTWARE"
+        },
+        {
+          "id": "security-test-03-04",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "access-test-01-02",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "hardware-test-01-00",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "billing-test-03-02",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-03-01",
+          "actual": "SOFTWARE",
+          "prediction": "SOFTWARE"
+        },
+        {
+          "id": "billing-test-03-00",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "billing-test-03-01",
+          "actual": "BILLING",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "access-test-02-03",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "access-test-03-02",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-03-03",
+          "actual": "SOFTWARE",
+          "prediction": "SOFTWARE"
+        },
+        {
+          "id": "access-test-01-03",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "hardware-test-03-01",
+          "actual": "HARDWARE",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "billing-test-03-03",
+          "actual": "BILLING",
+          "prediction": "HARDWARE"
+        },
+        {
+          "id": "software-test-03-04",
+          "actual": "SOFTWARE",
+          "prediction": "SOFTWARE"
+        },
+        {
+          "id": "security-test-02-03",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "access-test-02-01",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "billing-test-00-03",
+          "actual": "BILLING",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "software-test-00-00",
+          "actual": "SOFTWARE",
+          "prediction": "HARDWARE"
+        },
+        {
+          "id": "access-test-02-00",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "hardware-test-02-02",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "access-test-00-00",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-02-04",
+          "actual": "SOFTWARE",
+          "prediction": "SOFTWARE"
+        },
+        {
+          "id": "billing-test-01-03",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "billing-test-02-03",
+          "actual": "BILLING",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "security-test-02-01",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "access-test-00-03",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "billing-test-02-02",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "billing-test-00-02",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-02-03",
+          "actual": "SOFTWARE",
+          "prediction": "SOFTWARE"
+        },
+        {
+          "id": "security-test-01-00",
+          "actual": "SECURITY",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "access-test-01-01",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "billing-test-01-02",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "security-test-01-02",
+          "actual": "SECURITY",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "access-test-02-04",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "access-test-03-03",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "access-test-03-00",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "hardware-test-01-01",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "access-test-00-02",
+          "actual": "ACCESS",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "security-test-02-04",
+          "actual": "SECURITY",
+          "prediction": "SOFTWARE"
+        },
+        {
+          "id": "billing-test-02-01",
+          "actual": "BILLING",
+          "prediction": "HARDWARE"
+        },
+        {
+          "id": "hardware-test-03-02",
+          "actual": "HARDWARE",
+          "prediction": "HARDWARE"
+        },
+        {
+          "id": "billing-test-00-00",
+          "actual": "BILLING",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "software-test-03-02",
+          "actual": "SOFTWARE",
+          "prediction": "SOFTWARE"
+        },
+        {
+          "id": "billing-test-02-04",
+          "actual": "BILLING",
+          "prediction": "HARDWARE"
+        },
+        {
+          "id": "security-test-00-03",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "hardware-test-03-04",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "hardware-test-03-03",
+          "actual": "HARDWARE",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "software-test-01-03",
+          "actual": "SOFTWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "billing-test-01-00",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-02-01",
+          "actual": "SOFTWARE",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "billing-test-03-04",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "billing-test-00-01",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-01-04",
+          "actual": "SOFTWARE",
+          "prediction": "HARDWARE"
+        },
+        {
+          "id": "security-test-02-00",
+          "actual": "SECURITY",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-00-03",
+          "actual": "SOFTWARE",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "hardware-test-02-01",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-02-02",
+          "actual": "SOFTWARE",
+          "prediction": "SOFTWARE"
+        },
+        {
+          "id": "software-test-01-00",
+          "actual": "SOFTWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "security-test-03-00",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "billing-test-01-01",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "access-test-01-04",
+          "actual": "ACCESS",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "security-test-01-01",
+          "actual": "SECURITY",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "access-test-00-01",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-01-01",
+          "actual": "SOFTWARE",
+          "prediction": "SOFTWARE"
+        },
+        {
+          "id": "hardware-test-01-02",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "security-test-03-01",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "access-test-02-02",
+          "actual": "ACCESS",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "software-test-02-00",
+          "actual": "SOFTWARE",
+          "prediction": "SOFTWARE"
+        },
+        {
+          "id": "hardware-test-00-04",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "access-test-03-01",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "access-test-00-04",
+          "actual": "ACCESS",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "hardware-test-00-03",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-03-00",
+          "actual": "SOFTWARE",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "software-test-00-01",
+          "actual": "SOFTWARE",
+          "prediction": "SOFTWARE"
+        },
+        {
+          "id": "software-test-01-02",
+          "actual": "SOFTWARE",
+          "prediction": "HARDWARE"
+        },
+        {
+          "id": "hardware-test-00-00",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "security-test-00-00",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "access-test-01-00",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "security-test-02-02",
+          "actual": "SECURITY",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "billing-test-01-04",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "security-test-01-04",
+          "actual": "SECURITY",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "hardware-test-02-03",
+          "actual": "HARDWARE",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "billing-test-02-00",
+          "actual": "BILLING",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "billing-test-00-04",
+          "actual": "BILLING",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "security-test-00-01",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "security-test-03-03",
+          "actual": "SECURITY",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "security-test-01-03",
+          "actual": "SECURITY",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "hardware-test-01-04",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "hardware-test-02-00",
+          "actual": "HARDWARE",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "security-test-00-02",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "security-test-00-04",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "hardware-test-00-01",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "hardware-test-01-03",
+          "actual": "HARDWARE",
+          "prediction": "SOFTWARE"
+        },
+        {
+          "id": "security-test-03-02",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "access-test-03-04",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "hardware-test-00-02",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-00-04",
+          "actual": "SOFTWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "hardware-test-02-04",
+          "actual": "HARDWARE",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "hardware-test-03-00",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        }
+      ]
+    },
+    "lora_fp32_sequential": {
+      "accuracy": 0.34,
+      "macro_f1": 0.28726858505530534,
+      "per_label": {
+        "ACCESS": {
+          "precision": 0.3137254901960784,
+          "recall": 0.8,
+          "f1": 0.45070422535211263,
+          "support": 20
+        },
+        "BILLING": {
+          "precision": 0.20689655172413793,
+          "recall": 0.3,
+          "f1": 0.24489795918367346,
+          "support": 20
+        },
+        "SECURITY": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 20
+        },
+        "HARDWARE": {
+          "precision": 0.14285714285714285,
+          "recall": 0.05,
+          "f1": 0.07407407407407408,
+          "support": 20
+        },
+        "SOFTWARE": {
+          "precision": 0.8461538461538461,
+          "recall": 0.55,
+          "f1": 0.6666666666666667,
+          "support": 20
+        }
+      },
+      "confusion": {
+        "ACCESS": {
+          "ACCESS": 16,
+          "BILLING": 4,
+          "SECURITY": 0,
+          "HARDWARE": 0,
+          "SOFTWARE": 0
+        },
+        "BILLING": {
+          "ACCESS": 11,
+          "BILLING": 6,
+          "SECURITY": 0,
+          "HARDWARE": 3,
+          "SOFTWARE": 0
+        },
+        "SECURITY": {
+          "ACCESS": 8,
+          "BILLING": 11,
+          "SECURITY": 0,
+          "HARDWARE": 0,
+          "SOFTWARE": 1
+        },
+        "HARDWARE": {
+          "ACCESS": 13,
+          "BILLING": 5,
+          "SECURITY": 0,
+          "HARDWARE": 1,
+          "SOFTWARE": 1
+        },
+        "SOFTWARE": {
+          "ACCESS": 3,
+          "BILLING": 3,
+          "SECURITY": 0,
+          "HARDWARE": 3,
+          "SOFTWARE": 11
+        }
+      },
+      "sample_count": 100,
+      "p50_ms": 864.3376024999725,
+      "p95_ms": 885.6813809999267,
+      "tickets_per_second": 1.160023986081374,
+      "observations": 100,
+      "candidate_batch_size": 1,
+      "serialized_state_bytes": 542054130,
+      "peak_cuda_allocated_bytes": null,
+      "predictions": [
+        {
+          "id": "software-test-00-02",
+          "actual": "SOFTWARE",
+          "prediction": "SOFTWARE"
+        },
+        {
+          "id": "security-test-03-04",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "access-test-01-02",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "hardware-test-01-00",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "billing-test-03-02",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-03-01",
+          "actual": "SOFTWARE",
+          "prediction": "SOFTWARE"
+        },
+        {
+          "id": "billing-test-03-00",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "billing-test-03-01",
+          "actual": "BILLING",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "access-test-02-03",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "access-test-03-02",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-03-03",
+          "actual": "SOFTWARE",
+          "prediction": "SOFTWARE"
+        },
+        {
+          "id": "access-test-01-03",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "hardware-test-03-01",
+          "actual": "HARDWARE",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "billing-test-03-03",
+          "actual": "BILLING",
+          "prediction": "HARDWARE"
+        },
+        {
+          "id": "software-test-03-04",
+          "actual": "SOFTWARE",
+          "prediction": "SOFTWARE"
+        },
+        {
+          "id": "security-test-02-03",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "access-test-02-01",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "billing-test-00-03",
+          "actual": "BILLING",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "software-test-00-00",
+          "actual": "SOFTWARE",
+          "prediction": "HARDWARE"
+        },
+        {
+          "id": "access-test-02-00",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "hardware-test-02-02",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "access-test-00-00",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-02-04",
+          "actual": "SOFTWARE",
+          "prediction": "SOFTWARE"
+        },
+        {
+          "id": "billing-test-01-03",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "billing-test-02-03",
+          "actual": "BILLING",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "security-test-02-01",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "access-test-00-03",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "billing-test-02-02",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "billing-test-00-02",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-02-03",
+          "actual": "SOFTWARE",
+          "prediction": "SOFTWARE"
+        },
+        {
+          "id": "security-test-01-00",
+          "actual": "SECURITY",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "access-test-01-01",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "billing-test-01-02",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "security-test-01-02",
+          "actual": "SECURITY",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "access-test-02-04",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "access-test-03-03",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "access-test-03-00",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "hardware-test-01-01",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "access-test-00-02",
+          "actual": "ACCESS",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "security-test-02-04",
+          "actual": "SECURITY",
+          "prediction": "SOFTWARE"
+        },
+        {
+          "id": "billing-test-02-01",
+          "actual": "BILLING",
+          "prediction": "HARDWARE"
+        },
+        {
+          "id": "hardware-test-03-02",
+          "actual": "HARDWARE",
+          "prediction": "HARDWARE"
+        },
+        {
+          "id": "billing-test-00-00",
+          "actual": "BILLING",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "software-test-03-02",
+          "actual": "SOFTWARE",
+          "prediction": "SOFTWARE"
+        },
+        {
+          "id": "billing-test-02-04",
+          "actual": "BILLING",
+          "prediction": "HARDWARE"
+        },
+        {
+          "id": "security-test-00-03",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "hardware-test-03-04",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "hardware-test-03-03",
+          "actual": "HARDWARE",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "software-test-01-03",
+          "actual": "SOFTWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "billing-test-01-00",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-02-01",
+          "actual": "SOFTWARE",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "billing-test-03-04",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "billing-test-00-01",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-01-04",
+          "actual": "SOFTWARE",
+          "prediction": "HARDWARE"
+        },
+        {
+          "id": "security-test-02-00",
+          "actual": "SECURITY",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-00-03",
+          "actual": "SOFTWARE",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "hardware-test-02-01",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-02-02",
+          "actual": "SOFTWARE",
+          "prediction": "SOFTWARE"
+        },
+        {
+          "id": "software-test-01-00",
+          "actual": "SOFTWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "security-test-03-00",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "billing-test-01-01",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "access-test-01-04",
+          "actual": "ACCESS",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "security-test-01-01",
+          "actual": "SECURITY",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "access-test-00-01",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-01-01",
+          "actual": "SOFTWARE",
+          "prediction": "SOFTWARE"
+        },
+        {
+          "id": "hardware-test-01-02",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "security-test-03-01",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "access-test-02-02",
+          "actual": "ACCESS",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "software-test-02-00",
+          "actual": "SOFTWARE",
+          "prediction": "SOFTWARE"
+        },
+        {
+          "id": "hardware-test-00-04",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "access-test-03-01",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "access-test-00-04",
+          "actual": "ACCESS",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "hardware-test-00-03",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-03-00",
+          "actual": "SOFTWARE",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "software-test-00-01",
+          "actual": "SOFTWARE",
+          "prediction": "SOFTWARE"
+        },
+        {
+          "id": "software-test-01-02",
+          "actual": "SOFTWARE",
+          "prediction": "HARDWARE"
+        },
+        {
+          "id": "hardware-test-00-00",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "security-test-00-00",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "access-test-01-00",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "security-test-02-02",
+          "actual": "SECURITY",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "billing-test-01-04",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "security-test-01-04",
+          "actual": "SECURITY",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "hardware-test-02-03",
+          "actual": "HARDWARE",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "billing-test-02-00",
+          "actual": "BILLING",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "billing-test-00-04",
+          "actual": "BILLING",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "security-test-00-01",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "security-test-03-03",
+          "actual": "SECURITY",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "security-test-01-03",
+          "actual": "SECURITY",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "hardware-test-01-04",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "hardware-test-02-00",
+          "actual": "HARDWARE",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "security-test-00-02",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "security-test-00-04",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "hardware-test-00-01",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "hardware-test-01-03",
+          "actual": "HARDWARE",
+          "prediction": "SOFTWARE"
+        },
+        {
+          "id": "security-test-03-02",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "access-test-03-04",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "hardware-test-00-02",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-00-04",
+          "actual": "SOFTWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "hardware-test-02-04",
+          "actual": "HARDWARE",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "hardware-test-03-00",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        }
+      ]
+    },
+    "lora_merged_fp32": {
+      "accuracy": 0.34,
+      "macro_f1": 0.28726858505530534,
+      "per_label": {
+        "ACCESS": {
+          "precision": 0.3137254901960784,
+          "recall": 0.8,
+          "f1": 0.45070422535211263,
+          "support": 20
+        },
+        "BILLING": {
+          "precision": 0.20689655172413793,
+          "recall": 0.3,
+          "f1": 0.24489795918367346,
+          "support": 20
+        },
+        "SECURITY": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 20
+        },
+        "HARDWARE": {
+          "precision": 0.14285714285714285,
+          "recall": 0.05,
+          "f1": 0.07407407407407408,
+          "support": 20
+        },
+        "SOFTWARE": {
+          "precision": 0.8461538461538461,
+          "recall": 0.55,
+          "f1": 0.6666666666666667,
+          "support": 20
+        }
+      },
+      "confusion": {
+        "ACCESS": {
+          "ACCESS": 16,
+          "BILLING": 4,
+          "SECURITY": 0,
+          "HARDWARE": 0,
+          "SOFTWARE": 0
+        },
+        "BILLING": {
+          "ACCESS": 11,
+          "BILLING": 6,
+          "SECURITY": 0,
+          "HARDWARE": 3,
+          "SOFTWARE": 0
+        },
+        "SECURITY": {
+          "ACCESS": 8,
+          "BILLING": 11,
+          "SECURITY": 0,
+          "HARDWARE": 0,
+          "SOFTWARE": 1
+        },
+        "HARDWARE": {
+          "ACCESS": 13,
+          "BILLING": 5,
+          "SECURITY": 0,
+          "HARDWARE": 1,
+          "SOFTWARE": 1
+        },
+        "SOFTWARE": {
+          "ACCESS": 3,
+          "BILLING": 3,
+          "SECURITY": 0,
+          "HARDWARE": 3,
+          "SOFTWARE": 11
+        }
+      },
+      "sample_count": 100,
+      "p50_ms": 654.8937595000552,
+      "p95_ms": 676.9905869999775,
+      "tickets_per_second": 1.5283743273197172,
+      "observations": 100,
+      "candidate_batch_size": 5,
+      "serialized_state_bytes": 538166610,
+      "peak_cuda_allocated_bytes": null,
+      "predictions": [
+        {
+          "id": "software-test-00-02",
+          "actual": "SOFTWARE",
+          "prediction": "SOFTWARE"
+        },
+        {
+          "id": "security-test-03-04",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "access-test-01-02",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "hardware-test-01-00",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "billing-test-03-02",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-03-01",
+          "actual": "SOFTWARE",
+          "prediction": "SOFTWARE"
+        },
+        {
+          "id": "billing-test-03-00",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "billing-test-03-01",
+          "actual": "BILLING",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "access-test-02-03",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "access-test-03-02",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-03-03",
+          "actual": "SOFTWARE",
+          "prediction": "SOFTWARE"
+        },
+        {
+          "id": "access-test-01-03",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "hardware-test-03-01",
+          "actual": "HARDWARE",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "billing-test-03-03",
+          "actual": "BILLING",
+          "prediction": "HARDWARE"
+        },
+        {
+          "id": "software-test-03-04",
+          "actual": "SOFTWARE",
+          "prediction": "SOFTWARE"
+        },
+        {
+          "id": "security-test-02-03",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "access-test-02-01",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "billing-test-00-03",
+          "actual": "BILLING",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "software-test-00-00",
+          "actual": "SOFTWARE",
+          "prediction": "HARDWARE"
+        },
+        {
+          "id": "access-test-02-00",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "hardware-test-02-02",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "access-test-00-00",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-02-04",
+          "actual": "SOFTWARE",
+          "prediction": "SOFTWARE"
+        },
+        {
+          "id": "billing-test-01-03",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "billing-test-02-03",
+          "actual": "BILLING",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "security-test-02-01",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "access-test-00-03",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "billing-test-02-02",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "billing-test-00-02",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-02-03",
+          "actual": "SOFTWARE",
+          "prediction": "SOFTWARE"
+        },
+        {
+          "id": "security-test-01-00",
+          "actual": "SECURITY",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "access-test-01-01",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "billing-test-01-02",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "security-test-01-02",
+          "actual": "SECURITY",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "access-test-02-04",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "access-test-03-03",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "access-test-03-00",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "hardware-test-01-01",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "access-test-00-02",
+          "actual": "ACCESS",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "security-test-02-04",
+          "actual": "SECURITY",
+          "prediction": "SOFTWARE"
+        },
+        {
+          "id": "billing-test-02-01",
+          "actual": "BILLING",
+          "prediction": "HARDWARE"
+        },
+        {
+          "id": "hardware-test-03-02",
+          "actual": "HARDWARE",
+          "prediction": "HARDWARE"
+        },
+        {
+          "id": "billing-test-00-00",
+          "actual": "BILLING",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "software-test-03-02",
+          "actual": "SOFTWARE",
+          "prediction": "SOFTWARE"
+        },
+        {
+          "id": "billing-test-02-04",
+          "actual": "BILLING",
+          "prediction": "HARDWARE"
+        },
+        {
+          "id": "security-test-00-03",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "hardware-test-03-04",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "hardware-test-03-03",
+          "actual": "HARDWARE",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "software-test-01-03",
+          "actual": "SOFTWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "billing-test-01-00",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-02-01",
+          "actual": "SOFTWARE",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "billing-test-03-04",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "billing-test-00-01",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-01-04",
+          "actual": "SOFTWARE",
+          "prediction": "HARDWARE"
+        },
+        {
+          "id": "security-test-02-00",
+          "actual": "SECURITY",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-00-03",
+          "actual": "SOFTWARE",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "hardware-test-02-01",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-02-02",
+          "actual": "SOFTWARE",
+          "prediction": "SOFTWARE"
+        },
+        {
+          "id": "software-test-01-00",
+          "actual": "SOFTWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "security-test-03-00",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "billing-test-01-01",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "access-test-01-04",
+          "actual": "ACCESS",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "security-test-01-01",
+          "actual": "SECURITY",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "access-test-00-01",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-01-01",
+          "actual": "SOFTWARE",
+          "prediction": "SOFTWARE"
+        },
+        {
+          "id": "hardware-test-01-02",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "security-test-03-01",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "access-test-02-02",
+          "actual": "ACCESS",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "software-test-02-00",
+          "actual": "SOFTWARE",
+          "prediction": "SOFTWARE"
+        },
+        {
+          "id": "hardware-test-00-04",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "access-test-03-01",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "access-test-00-04",
+          "actual": "ACCESS",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "hardware-test-00-03",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-03-00",
+          "actual": "SOFTWARE",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "software-test-00-01",
+          "actual": "SOFTWARE",
+          "prediction": "SOFTWARE"
+        },
+        {
+          "id": "software-test-01-02",
+          "actual": "SOFTWARE",
+          "prediction": "HARDWARE"
+        },
+        {
+          "id": "hardware-test-00-00",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "security-test-00-00",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "access-test-01-00",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "security-test-02-02",
+          "actual": "SECURITY",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "billing-test-01-04",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "security-test-01-04",
+          "actual": "SECURITY",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "hardware-test-02-03",
+          "actual": "HARDWARE",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "billing-test-02-00",
+          "actual": "BILLING",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "billing-test-00-04",
+          "actual": "BILLING",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "security-test-00-01",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "security-test-03-03",
+          "actual": "SECURITY",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "security-test-01-03",
+          "actual": "SECURITY",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "hardware-test-01-04",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "hardware-test-02-00",
+          "actual": "HARDWARE",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "security-test-00-02",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "security-test-00-04",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "hardware-test-00-01",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "hardware-test-01-03",
+          "actual": "HARDWARE",
+          "prediction": "SOFTWARE"
+        },
+        {
+          "id": "security-test-03-02",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "access-test-03-04",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "hardware-test-00-02",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-00-04",
+          "actual": "SOFTWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "hardware-test-02-04",
+          "actual": "HARDWARE",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "hardware-test-03-00",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        }
+      ]
+    },
+    "lora_merged_dynamic_int8": {
+      "accuracy": 0.24,
+      "macro_f1": 0.18932909379968205,
+      "per_label": {
+        "ACCESS": {
+          "precision": 0.24074074074074073,
+          "recall": 0.65,
+          "f1": 0.3513513513513513,
+          "support": 20
+        },
+        "BILLING": {
+          "precision": 0.1935483870967742,
+          "recall": 0.3,
+          "f1": 0.23529411764705882,
+          "support": 20
+        },
+        "SECURITY": {
+          "precision": 0.3,
+          "recall": 0.15,
+          "f1": 0.2,
+          "support": 20
+        },
+        "HARDWARE": {
+          "precision": 0.4,
+          "recall": 0.1,
+          "f1": 0.16000000000000003,
+          "support": 20
+        },
+        "SOFTWARE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 20
+        }
+      },
+      "confusion": {
+        "ACCESS": {
+          "ACCESS": 13,
+          "BILLING": 4,
+          "SECURITY": 2,
+          "HARDWARE": 1,
+          "SOFTWARE": 0
+        },
+        "BILLING": {
+          "ACCESS": 13,
+          "BILLING": 6,
+          "SECURITY": 1,
+          "HARDWARE": 0,
+          "SOFTWARE": 0
+        },
+        "SECURITY": {
+          "ACCESS": 6,
+          "BILLING": 10,
+          "SECURITY": 3,
+          "HARDWARE": 1,
+          "SOFTWARE": 0
+        },
+        "HARDWARE": {
+          "ACCESS": 10,
+          "BILLING": 5,
+          "SECURITY": 3,
+          "HARDWARE": 2,
+          "SOFTWARE": 0
+        },
+        "SOFTWARE": {
+          "ACCESS": 12,
+          "BILLING": 6,
+          "SECURITY": 1,
+          "HARDWARE": 1,
+          "SOFTWARE": 0
+        }
+      },
+      "sample_count": 100,
+      "p50_ms": 357.37304549996907,
+      "p95_ms": 378.9324749999423,
+      "tickets_per_second": 2.7942621582271503,
+      "observations": 100,
+      "candidate_batch_size": 5,
+      "serialized_state_bytes": 248137156,
+      "peak_cuda_allocated_bytes": null,
+      "predictions": [
+        {
+          "id": "software-test-00-02",
+          "actual": "SOFTWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "security-test-03-04",
+          "actual": "SECURITY",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "access-test-01-02",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "hardware-test-01-00",
+          "actual": "HARDWARE",
+          "prediction": "HARDWARE"
+        },
+        {
+          "id": "billing-test-03-02",
+          "actual": "BILLING",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "software-test-03-01",
+          "actual": "SOFTWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "billing-test-03-00",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "billing-test-03-01",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "access-test-02-03",
+          "actual": "ACCESS",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "access-test-03-02",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-03-03",
+          "actual": "SOFTWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "access-test-01-03",
+          "actual": "ACCESS",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "hardware-test-03-01",
+          "actual": "HARDWARE",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "billing-test-03-03",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-03-04",
+          "actual": "SOFTWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "security-test-02-03",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "access-test-02-01",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "billing-test-00-03",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-00-00",
+          "actual": "SOFTWARE",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "access-test-02-00",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "hardware-test-02-02",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "access-test-00-00",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-02-04",
+          "actual": "SOFTWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "billing-test-01-03",
+          "actual": "BILLING",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "billing-test-02-03",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "security-test-02-01",
+          "actual": "SECURITY",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "access-test-00-03",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "billing-test-02-02",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "billing-test-00-02",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-02-03",
+          "actual": "SOFTWARE",
+          "prediction": "HARDWARE"
+        },
+        {
+          "id": "security-test-01-00",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "access-test-01-01",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "billing-test-01-02",
+          "actual": "BILLING",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "security-test-01-02",
+          "actual": "SECURITY",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "access-test-02-04",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "access-test-03-03",
+          "actual": "ACCESS",
+          "prediction": "HARDWARE"
+        },
+        {
+          "id": "access-test-03-00",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "hardware-test-01-01",
+          "actual": "HARDWARE",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "access-test-00-02",
+          "actual": "ACCESS",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "security-test-02-04",
+          "actual": "SECURITY",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "billing-test-02-01",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "hardware-test-03-02",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "billing-test-00-00",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-03-02",
+          "actual": "SOFTWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "billing-test-02-04",
+          "actual": "BILLING",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "security-test-00-03",
+          "actual": "SECURITY",
+          "prediction": "HARDWARE"
+        },
+        {
+          "id": "hardware-test-03-04",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "hardware-test-03-03",
+          "actual": "HARDWARE",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "software-test-01-03",
+          "actual": "SOFTWARE",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "billing-test-01-00",
+          "actual": "BILLING",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "software-test-02-01",
+          "actual": "SOFTWARE",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "billing-test-03-04",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "billing-test-00-01",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-01-04",
+          "actual": "SOFTWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "security-test-02-00",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "software-test-00-03",
+          "actual": "SOFTWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "hardware-test-02-01",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-02-02",
+          "actual": "SOFTWARE",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "software-test-01-00",
+          "actual": "SOFTWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "security-test-03-00",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "billing-test-01-01",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "access-test-01-04",
+          "actual": "ACCESS",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "security-test-01-01",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "access-test-00-01",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-01-01",
+          "actual": "SOFTWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "hardware-test-01-02",
+          "actual": "HARDWARE",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "security-test-03-01",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "access-test-02-02",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-02-00",
+          "actual": "SOFTWARE",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "hardware-test-00-04",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "access-test-03-01",
+          "actual": "ACCESS",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "access-test-00-04",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "hardware-test-00-03",
+          "actual": "HARDWARE",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "software-test-03-00",
+          "actual": "SOFTWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-00-01",
+          "actual": "SOFTWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "software-test-01-02",
+          "actual": "SOFTWARE",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "hardware-test-00-00",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "security-test-00-00",
+          "actual": "SECURITY",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "access-test-01-00",
+          "actual": "ACCESS",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "security-test-02-02",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "billing-test-01-04",
+          "actual": "BILLING",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "security-test-01-04",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "hardware-test-02-03",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "billing-test-02-00",
+          "actual": "BILLING",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "billing-test-00-04",
+          "actual": "BILLING",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "security-test-00-01",
+          "actual": "SECURITY",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "security-test-03-03",
+          "actual": "SECURITY",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "security-test-01-03",
+          "actual": "SECURITY",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "hardware-test-01-04",
+          "actual": "HARDWARE",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "hardware-test-02-00",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "security-test-00-02",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "security-test-00-04",
+          "actual": "SECURITY",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "hardware-test-00-01",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "hardware-test-01-03",
+          "actual": "HARDWARE",
+          "prediction": "ACCESS"
+        },
+        {
+          "id": "security-test-03-02",
+          "actual": "SECURITY",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "access-test-03-04",
+          "actual": "ACCESS",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "hardware-test-00-02",
+          "actual": "HARDWARE",
+          "prediction": "BILLING"
+        },
+        {
+          "id": "software-test-00-04",
+          "actual": "SOFTWARE",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "hardware-test-02-04",
+          "actual": "HARDWARE",
+          "prediction": "SECURITY"
+        },
+        {
+          "id": "hardware-test-03-00",
+          "actual": "HARDWARE",
+          "prediction": "HARDWARE"
+        }
+      ]
+    }
+  },
+  "comparison": {
+    "accuracy_change_pp": 18.000000000000004,
+    "macro_f1_change_pp": 23.01257279124482,
+    "batched_vs_sequential_p50_speedup": 1.1372505233705499,
+    "int8_vs_merged_fp32_state_size_reduction_percent": 53.89213091462513,
+    "int8_vs_merged_fp32_macro_f1_change_pp": -9.793949125562328,
+    "int8_vs_merged_fp32_p50_speedup": 1.8325214163363979
+  }
+}
