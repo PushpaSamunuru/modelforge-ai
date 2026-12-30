@@ -163,8 +163,7 @@ python demo/fetch_model.py
 python -m uvicorn demo.service:app --host 127.0.0.1 --port 8000
 ```
 
-For the CUDA experiment, open the [QLoRA Colab notebook](https://colab.research.google.com/github/PushpaSamunuru/modelforge-ai/blob/main/notebooks/qlora_gpu.ipynb).
-A supported GPU must be assigned before running it.
+For the CUDA experiment, use the [isolated cloud GPU notebook](https://colab.research.google.com/github/PushpaSamunuru/modelforge-ai/blob/main/notebooks/qlora_cloud.ipynb) or the [Kaggle workflow](docs/cloud_gpu.md). The runner provisions an isolated Python 3.11 environment on the cloud machine and keeps the test gate; no dependencies need to be installed on your personal computer. A supported GPU must be assigned before running it. GPU execution remains unverified.
 
 ## Verified quick-run results
 
