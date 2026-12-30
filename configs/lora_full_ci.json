@@ -1,0 +1,11 @@
+{
+  "mode": "lora",
+  "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "output_dir": "artifacts/lora",
+  "epochs": 3,
+  "batch_size": 4,
+  "grad_accum": 4,
+  "learning_rate": 0.0002,
+  "device": "cpu",
+  "threads": 4
+}

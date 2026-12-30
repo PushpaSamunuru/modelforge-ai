@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+artifacts/*
+!artifacts/.gitkeep
+!artifacts/smoke_summary.json
+!artifacts/smoke_comparison.json
+data/generated/

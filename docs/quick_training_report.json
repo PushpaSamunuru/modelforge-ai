@@ -1,0 +1,50 @@
+{
+  "created_at": "2026-12-30T06:16:22.874367+00:00",
+  "config": {
+    "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "mode": "lora",
+    "data_dir": "data/generated",
+    "output_dir": "artifacts/quick",
+    "seed": 42,
+    "epochs": 1,
+    "batch_size": 2,
+    "grad_accum": 4,
+    "learning_rate": 0.0002,
+    "max_length": 256,
+    "rank": 8,
+    "alpha": 16,
+    "dropout": 0.05,
+    "targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "train_limit": 20,
+    "validation_limit": 10,
+    "device": "cpu",
+    "threads": 2,
+    "local_only": true
+  },
+  "resolved_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "dataset_sha256": "ca789452e1896ed59b2b9f8bf5a7b43d4d3fdda80123d19e5100aa7701cce2b2",
+  "device": "cpu",
+  "train_samples": 20,
+  "validation_samples": 10,
+  "trainable_parameters": 921600,
+  "total_parameters": 135436608,
+  "trainable_percent": 0.6804659490586179,
+  "optimizer_steps": 3,
+  "duration_seconds": 47.43010399900004,
+  "peak_cuda_allocated_bytes": null,
+  "best_epoch": 1,
+  "best_validation_loss": 1.7226578527026706,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 2.1696313238806195,
+      "validation_loss": 1.7226578527026706
+    }
+  ]
+}

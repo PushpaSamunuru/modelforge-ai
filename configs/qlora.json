@@ -1,0 +1,11 @@
+{
+  "mode": "qlora",
+  "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "output_dir": "artifacts/qlora",
+  "epochs": 3,
+  "batch_size": 8,
+  "grad_accum": 2,
+  "learning_rate": 0.0002,
+  "device": "cuda",
+  "threads": 2
+}

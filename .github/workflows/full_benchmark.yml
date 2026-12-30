@@ -1,0 +1,51 @@
+name: Full CPU LoRA benchmark
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/full_benchmark.yml"
+permissions:
+  contents: read
+concurrency:
+  group: modelforge-full-benchmark
+  cancel-in-progress: false
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      TOKENIZERS_PARALLELISM: "false"
+      OMP_NUM_THREADS: "4"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install CPU PyTorch
+        run: python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.5.1
+      - name: Install ModelForge
+        run: python -m pip install -e ".[dev]"
+      - name: Verify pipeline
+        run: python -m pytest -q
+      - name: Prepare full data
+        run: python -m modelforge prepare-data
+      - name: Train LoRA on all training scenarios
+        run: python -m modelforge train --config configs/lora_full_ci.json
+      - name: Run matched held-out CPU evaluation
+        run: python -m modelforge evaluate --adapter artifacts/lora --device cpu --threads 4 --out artifacts/lora_comparison.json
+      - name: Upload benchmark evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: modelforge-full-cpu-benchmark
+          path: |
+            artifacts/lora/training_report.json
+            artifacts/lora/adapter_model.safetensors
+            artifacts/lora/adapter_config.json
+            artifacts/lora_comparison.json
+            data/generated/manifest.json
+          if-no-files-found: warn
+          retention-days: 7
