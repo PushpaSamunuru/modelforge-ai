@@ -146,6 +146,12 @@ See [full results](docs/full_run.md) and the raw evidence.
 
 ## Live inference demo
 
+**[Open the live ModelForge AI demo](https://modelforge-ai-y4wu.onrender.com)** · [CPU release v0.2.0](https://github.com/PushpaSamunuru/modelforge-ai/releases/tag/v0.2.0)
+
+The hosted API was verified with a fictional sign-in support ticket: the baseline
+predicted BILLING and the trained adapter predicted ACCESS. Free hosting can
+introduce cold starts and higher inference latency than the local benchmark.
+
 The deployment-specific ONNX scorer holds one base model and gated LoRA layers.
 It supports real baseline and adapted candidate scoring using a single model
 session. Its dynamic INT8 runtime is separate from the PyTorch benchmark.

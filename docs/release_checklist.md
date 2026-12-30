@@ -14,6 +14,6 @@
 - [x] Public source repository
 - [x] Independently verified GitHub Actions CI run
 - [x] Live inference demo implemented and tested locally
-- [ ] Hosted inference demo verification
-- [ ] Verified CPU release asset publication
+- [x] Hosted inference demo verification (health, benchmark, and both model predictions)
+- [x] Verified CPU release asset publication (v0.2.0)
 - [ ] Two-minute portfolio walkthrough
